@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consultorio Dental OJO AL DIENTE | Atención Dental 360</title>
+  <meta name="description" content="Consultorio Dental OJO AL DIENTE - Atención preventiva, restaurativa, estética y especializada para personas y familias." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --blue:#061f63;
+      --blue2:#0b63ce;
+      --orange:#ff5a00;
+      --green:#089447;
+      --purple:#6630a6;
+      --ink:#081542;
+      --muted:#5b6686;
+      --soft:#f7f9ff;
+      --white:#ffffff;
+      --shadow:0 22px 55px rgba(6,31,99,.14);
+      --shadow2:0 10px 26px rgba(6,31,99,.12);
+      --radius:30px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Inter',system-ui,sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 85% 5%, rgba(102,48,166,.08), transparent 28%),
+        radial-gradient(circle at 15% 38%, rgba(11,99,206,.07), transparent 30%),
+        linear-gradient(180deg,#fff 0%,#f8fbff 100%);
+      overflow-x:hidden;
+    }
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1160px,92%);margin:auto}
+    .section{padding:86px 0;position:relative}
+    .chip{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 16px;border-radius:999px;
+      background:#fff;box-shadow:var(--shadow2);
+      color:var(--blue);font-weight:800;font-size:.9rem;
+    }
+    .brand{
+      display:flex;align-items:center;gap:14px;margin-bottom:42px;
+      font-weight:900;color:var(--blue);letter-spacing:.2px;
+    }
+    .brand-icon,.circle-icon{
+      width:66px;height:66px;border-radius:50%;
+      display:grid;place-items:center;background:var(--blue);
+      color:#fff;font-size:34px;box-shadow:var(--shadow2);
+      border:7px solid #fff;
+    }
+    .brand small{display:block;font-size:1rem;font-weight:700}
+    .brand strong{display:block;font-size:1.65rem;line-height:1}
+
+    .hero{
+      min-height:100vh;padding:48px 0 80px;position:relative;
+    }
+    .hero::after{
+      content:"";position:absolute;right:-90px;top:30px;
+      width:560px;height:520px;border-radius:45% 55% 50% 40%;
+      background:linear-gradient(135deg,rgba(6,31,99,.06),rgba(102,48,166,.06));
+      z-index:-1;
+    }
+    .hero-grid{
+      display:grid;grid-template-columns:1.04fr .96fr;gap:40px;align-items:center;
+    }
+    h1{
+      font-size:clamp(3.2rem,7vw,6.9rem);
+      line-height:.88;letter-spacing:-.07em;color:var(--blue);
+      margin-bottom:24px;font-weight:900;
+    }
+    h1 span{display:block;color:var(--orange);text-shadow:0 12px 25px rgba(255,90,0,.16)}
+    .lead{
+      font-size:1.13rem;line-height:1.65;color:var(--ink);
+      max-width:620px;margin-bottom:22px;
+    }
+    .support{color:var(--muted);font-weight:600;margin-bottom:30px;max-width:610px}
+    .actions{display:flex;gap:15px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:15px 22px;border-radius:999px;font-weight:900;
+      box-shadow:var(--shadow2);transition:.25s ease;border:0;cursor:pointer;
+      font-size:.96rem;
+    }
+    .btn:hover{transform:translateY(-4px)}
+    .btn-primary{background:var(--orange);color:#fff}
+    .btn-secondary{background:#fff;color:var(--blue);border:1px solid rgba(6,31,99,.12)}
+    .journey{
+      position:relative;height:520px;margin-top:20px;
+    }
+    .path{
+      position:absolute;inset:0;
+      background:
+        radial-gradient(circle at 14% 76%, #7d8799 0 6px, transparent 7px),
+        radial-gradient(circle at 41% 55%, #7d8799 0 6px, transparent 7px),
+        radial-gradient(circle at 68% 34%, #7d8799 0 6px, transparent 7px);
+    }
+    .path svg{width:100%;height:100%;opacity:.9}
+    .step{
+      position:absolute;width:230px;padding:20px 18px 22px;
+      border-radius:28px;background:rgba(255,255,255,.72);
+      backdrop-filter:blur(12px);box-shadow:var(--shadow2);
+    }
+    .step .circle-icon{margin-top:-55px;margin-bottom:12px}
+    .step h3{font-size:1.08rem;margin-bottom:8px}
+    .step p{font-size:.95rem;line-height:1.42;color:var(--ink)}
+    .step.one{left:5%;top:56%;transform:rotate(-4deg)}
+    .step.two{left:37%;top:35%;transform:rotate(3deg)}
+    .step.three{right:1%;top:13%;transform:rotate(-2deg)}
+    .blue{--c:var(--blue2)} .green{--c:var(--green)} .purple{--c:var(--purple)}
+    .step .circle-icon,.card .circle-icon{background:var(--c)}
+    .step h3,.card h3{color:var(--c)}
+
+    .dots{
+      position:absolute;width:120px;height:120px;opacity:.23;
+      background-image:radial-gradient(var(--blue) 2px, transparent 2px);
+      background-size:15px 15px;
+    }
+    .dots.left{left:2%;top:42%}
+    .dots.right{right:3%;bottom:8%;background-image:radial-gradient(var(--orange) 2px, transparent 2px)}
+
+    .section-title{
+      font-size:clamp(2.2rem,4vw,4.4rem);
+      line-height:.98;color:var(--blue);font-weight:900;letter-spacing:-.05em;
+      margin-bottom:18px;
+    }
+    .section-sub{color:var(--muted);font-size:1.08rem;max-width:720px;line-height:1.6}
+
+    .cards{
+      margin-top:50px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;
+    }
+    .card{
+      position:relative;background:rgba(255,255,255,.88);border-radius:var(--radius);
+      padding:54px 34px 32px 34px;box-shadow:var(--shadow);
+      border:1px solid rgba(6,31,99,.08);overflow:hidden;
+      transition:.25s ease;
+    }
+    .card:hover{transform:translateY(-7px) rotate(0deg)}
+    .card::after{
+      content:"";position:absolute;right:-30px;bottom:-50px;width:190px;height:190px;
+      border-radius:50%;background:color-mix(in srgb, var(--c) 12%, transparent);
+    }
+    .card:nth-child(1){transform:rotate(-1.5deg)}
+    .card:nth-child(2){margin-top:40px;transform:rotate(1deg)}
+    .card:nth-child(3){margin-top:-18px;transform:rotate(1.4deg)}
+    .card:nth-child(4){margin-top:42px;transform:rotate(-1deg)}
+    .card .circle-icon{
+      position:absolute;left:26px;top:-32px;width:82px;height:82px;font-size:38px;
+    }
+    .card h3{
+      font-size:1.85rem;line-height:1.02;color:var(--blue);margin-left:94px;text-transform:uppercase;
+    }
+    .card h4{font-size:1.08rem;color:var(--c);margin:8px 0 22px 94px}
+    .card p{line-height:1.55;color:#172452;margin-bottom:20px}
+    .include{
+      display:inline-block;background:var(--c);color:#fff;border-radius:999px;
+      padding:7px 14px;font-weight:900;font-size:.82rem;margin-bottom:12px;
+    }
+    ul{list-style:none;display:grid;gap:8px;margin-bottom:22px}
+    li{display:flex;gap:9px;align-items:flex-start;font-size:.96rem;line-height:1.25}
+    li::before{
+      content:"✓";min-width:20px;height:20px;border-radius:50%;
+      display:grid;place-items:center;background:var(--c);color:#fff;font-weight:900;font-size:.78rem;
+    }
+
+    .quote{
+      width:min(940px,92%);margin:0 auto;padding:42px 54px;border-radius:34px;
+      background:linear-gradient(135deg,#fff,#fff7ef);
+      box-shadow:var(--shadow);border:1px solid rgba(255,90,0,.18);
+      display:flex;gap:26px;align-items:center;
+    }
+    .quote-mark{font-size:7rem;line-height:.5;color:var(--orange);font-weight:900}
+    .quote h2{font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.15;color:var(--blue)}
+    .quote em{color:var(--orange);font-style:normal}
+
+    .mini-grid{
+      margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:28px;
+    }
+    .mini-card{
+      position:relative;border-radius:30px;background:#fff;padding:34px;
+      box-shadow:var(--shadow2);border:1px solid rgba(6,31,99,.08);
+      overflow:hidden;
+    }
+    .mini-card h3{font-size:1.55rem;color:var(--blue);margin-bottom:16px;text-transform:uppercase}
+    .mini-card.purple{--c:var(--purple)} .mini-card.blue{--c:var(--blue2)}
+    .mini-card h3{color:var(--c)}
+    .mini-card::after{
+      content:"🦷";position:absolute;right:24px;bottom:12px;font-size:7rem;opacity:.08;
+    }
+
+    .form-wrap{
+      display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center;
+      padding:42px;border-radius:38px;background:
+        radial-gradient(circle at 10% 20%,rgba(11,99,206,.12),transparent 30%),
+        radial-gradient(circle at 90% 80%,rgba(255,90,0,.12),transparent 30%),
+        #fff;
+      box-shadow:var(--shadow);
+    }
+    form{
+      display:grid;gap:14px;background:#fff;padding:26px;border-radius:28px;
+      border:1px solid rgba(6,31,99,.08);box-shadow:var(--shadow2);
+    }
+    input,select,textarea{
+      width:100%;border:1px solid rgba(6,31,99,.16);border-radius:17px;
+      padding:15px 16px;font:inherit;outline:none;background:#fbfcff;color:var(--ink);
+    }
+    textarea{min-height:105px;resize:vertical}
+    input:focus,select:focus,textarea:focus{border-color:var(--blue2);box-shadow:0 0 0 4px rgba(11,99,206,.1)}
+    .error{color:#d92828;font-size:.86rem;font-weight:700;display:none}
+    .success{color:var(--green);font-weight:800;display:none}
+
+    .final{
+      text-align:center;border-radius:42px;padding:58px 28px;background:
+      linear-gradient(135deg,rgba(6,31,99,.96),rgba(11,99,206,.88));
+      color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden;
+    }
+    .final::before{
+      content:"";position:absolute;left:-90px;top:-90px;width:240px;height:240px;border-radius:50%;
+      background:rgba(255,255,255,.1);
+    }
+    .final h2{font-size:clamp(2rem,4vw,4.2rem);line-height:1;font-weight:900;margin-bottom:14px}
+    .final p{max-width:760px;margin:0 auto 24px;line-height:1.6}
+    .contact{font-weight:900;margin-top:12px;color:#fff}
+
+    footer{
+      padding:34px 0;text-align:center;color:var(--muted);font-size:.96rem;
+    }
+    footer strong{color:var(--blue)}
+
+    .whatsapp-float{
+      position:fixed;right:22px;bottom:22px;z-index:100;
+      width:66px;height:66px;border-radius:50%;display:grid;place-items:center;
+      background:#25D366;color:#fff;font-size:32px;box-shadow:0 16px 36px rgba(37,211,102,.38);
+      border:5px solid #fff;transition:.25s ease;
+    }
+    .whatsapp-float:hover{transform:scale(1.08) rotate(6deg)}
+
+    .reveal{opacity:0;transform:translateY(26px);transition:.7s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+    @media(max-width:900px){
+      .hero-grid,.cards,.mini-grid,.form-wrap{grid-template-columns:1fr}
+      .journey{height:auto;display:grid;gap:26px;margin-top:60px}
+      .path{display:none}
+      .step,.step.one,.step.two,.step.three{position:relative;left:auto;right:auto;top:auto;transform:none;width:100%;margin-top:35px}
+      .cards{gap:26px}
+      .card,.card:nth-child(n){transform:none;margin-top:0}
+      .card h3,.card h4{margin-left:88px}
+      .quote{padding:34px 26px;align-items:flex-start}
+      .quote-mark{font-size:5rem}
+    }
+    @media(max-width:560px){
+      .hero{padding-top:28px}
+      .brand-icon{width:56px;height:56px;font-size:28px}
+      .brand strong{font-size:1.25rem}
+      .section{padding:58px 0}
+      .actions{display:grid}
+      .btn{width:100%}
+      .card{padding:50px 22px 26px}
+      .card h3{font-size:1.45rem;margin-left:0;margin-top:34px}
+      .card h4{margin-left:0}
+      .quote{display:block}
+      .form-wrap{padding:24px}
+      .whatsapp-float{width:58px;height:58px}
+    }
+  </style>
+</head>
+
+<body>
+  <a class="whatsapp-float" href="https://wa.me/51955132594?text=Hola%2C%20deseo%20recibir%20informaci%C3%B3n%20sobre%20la%20atenci%C3%B3n%20dental%20en%20el%20consultorio%20OJO%20AL%20DIENTE." target="_blank" aria-label="WhatsApp">☘</a>
+
+  <header class="hero">
+    <div class="dots left"></div>
+    <div class="container">
+      <div class="brand reveal">
+        <div class="brand-icon">🦷</div>
+        <div><small>Consultorio Dental</small><strong>OJO AL DIENTE</strong></div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="reveal">
+          <span class="chip">🦷 Atención Dental Integral 360</span>
+          <h1>Modalidades<br>de Atención Dental <span>360</span></h1>
+          <p class="lead">Cuidamos tu sonrisa con una atención integral, cercana y profesional, desde la prevención hasta tratamientos especializados para mejorar tu salud, estética y confianza.</p>
+          <p class="support">Atención odontológica para niños, jóvenes, adultos y familias que buscan prevención, tratamiento, estética y confianza.</p>
+          <div class="actions">
+            <a class="btn btn-primary" target="_blank" href="https://wa.me/51955132594?text=Hola%2C%20deseo%20recibir%20informaci%C3%B3n%20sobre%20la%20atenci%C3%B3n%20dental%20en%20el%20consultorio%20OJO%20AL%20DIENTE.">Reservar cita por WhatsApp</a>
+            <a class="btn btn-secondary" href="#modalidades">Ver modalidades de atención</a>
+          </div>
+        </div>
+
+        <div class="journey reveal" aria-label="Línea de atención dental">
+          <div class="path">
+            <svg viewBox="0 0 560 520" fill="none">
+              <path d="M60 405 C70 280, 165 305, 220 250 S330 190, 375 130 S460 105, 515 55" stroke="#69748c" stroke-width="4" stroke-dasharray="12 12"/>
+              <path d="M220 250 C270 252, 300 216, 320 190" stroke="#0b63ce" stroke-width="5"/>
+              <path d="M375 130 C420 136, 438 98, 455 82" stroke="#089447" stroke-width="5"/>
+              <path d="M500 68 C525 82, 536 58, 544 46" stroke="#6630a6" stroke-width="5"/>
+            </svg>
+          </div>
+          <article class="step one blue">
+            <div class="circle-icon">🛡️</div>
+            <h3>PREVENCIÓN</h3>
+            <p>Cuida tu salud bucal antes de que aparezcan molestias.</p>
+          </article>
+          <article class="step two green">
+            <div class="circle-icon">🦷</div>
+            <h3>TRATAMIENTO</h3>
+            <p>Soluciona problemas dentales con atención segura y personalizada.</p>
+          </article>
+          <article class="step three purple">
+            <div class="circle-icon">😁</div>
+            <h3>ESTÉTICA</h3>
+            <p>Mejora la apariencia de tu sonrisa con procedimientos modernos.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="modalidades">
+      <div class="container">
+        <div class="reveal">
+          <h2 class="section-title">Modalidades de atención</h2>
+          <p class="section-sub">Elige la atención que necesitas. Cada modalidad puede combinarse según tu evaluación dental y tus objetivos de salud bucal.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card reveal blue">
+            <div class="circle-icon">📋</div>
+            <h3>Atención Preventiva</h3>
+            <h4>Limpieza, control y diagnóstico dental</h4>
+            <p>Para personas que desean mantener una boca sana, prevenir enfermedades y detectar problemas a tiempo.</p>
+            <span class="include">Incluye:</span>
+            <ul>
+              <li>Evaluación dental general.</li><li>Limpieza dental profesional.</li><li>Eliminación de placa y sarro.</li><li>Revisión de encías.</li><li>Orientación sobre higiene bucal.</li><li>Recomendaciones personalizadas según tu caso.</li>
+            </ul>
+            <a class="btn btn-secondary" target="_blank" href="https://wa.me/51955132594?text=Hola%2C%20deseo%20solicitar%20una%20evaluaci%C3%B3n%20dental%20preventiva.">Solicitar evaluación</a>
+          </article>
+
+          <article class="card reveal green">
+            <div class="circle-icon">✨</div>
+            <h3>Atención Restaurativa</h3>
+            <h4>Recupera la salud y función de tus dientes</h4>
+            <p>Para personas que presentan dolor, caries, piezas dañadas o necesitan recuperar la funcionalidad de su boca.</p>
+            <span class="include">Incluye:</span>
+            <ul>
+              <li>Tratamiento de caries.</li><li>Curaciones dentales.</li><li>Restauraciones estéticas.</li><li>Evaluación de piezas dañadas.</li><li>Tratamientos para dolor o sensibilidad.</li><li>Plan de atención según diagnóstico.</li>
+            </ul>
+            <a class="btn btn-secondary" target="_blank" href="https://wa.me/51955132594?text=Hola%2C%20deseo%20consultar%20por%20un%20tratamiento%20dental%20restaurativo.">Consultar tratamiento</a>
+          </article>
+
+          <article class="card reveal purple">
+            <div class="circle-icon">😁</div>
+            <h3>Atención Estética</h3>
+            <h4>Mejora la apariencia de tu sonrisa</h4>
+            <p>Para personas que desean una sonrisa más armoniosa, limpia y segura.</p>
+            <span class="include">Incluye:</span>
+            <ul>
+              <li>Blanqueamiento dental.</li><li>Diseño de sonrisa.</li><li>Carillas dentales según evaluación.</li><li>Mejora del color y forma dental.</li><li>Armonización estética de la sonrisa.</li><li>Recomendaciones para mantener resultados.</li>
+            </ul>
+            <a class="btn btn-secondary" target="_blank" href="https://wa.me/51955132594?text=Hola%2C%20quiero%20mejorar%20mi%20sonrisa%20y%20recibir%20informaci%C3%B3n%20sobre%20atenci%C3%B3n%20est%C3%A9tica.">Quiero mejorar mi sonrisa</a>
+          </article>
+
+          <article class="card reveal" style="--c:var(--orange)">
+            <div class="circle-icon">👨‍⚕️</div>
+            <h3>Atención Especializada</h3>
+            <h4>Soluciones dentales según cada necesidad</h4>
+            <p>Para personas que requieren procedimientos más específicos o un tratamiento integral.</p>
+            <span class="include">Incluye:</span>
+            <ul>
+              <li>Ortodoncia.</li><li>Endodoncia.</li><li>Prótesis dentales.</li><li>Extracciones dentales.</li><li>Implantes dentales según evaluación.</li><li>Derivación o tratamiento especializado según diagnóstico.</li>
+            </ul>
+            <a class="btn btn-secondary" target="_blank" href="https://wa.me/51955132594?text=Hola%2C%20deseo%20solicitar%20un%20diagn%C3%B3stico%20para%20atenci%C3%B3n%20dental%20especializada.">Solicitar diagnóstico</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="quote reveal">
+        <div class="quote-mark">“</div>
+        <h2>Empieza cuidando tu salud bucal.<br><em>Recupera la confianza de sonreír</em><br>con una atención dental cercana, segura y profesional.</h2>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="dots right"></div>
+      <div class="container">
+        <div class="mini-grid">
+          <article class="mini-card blue reveal">
+            <h3>Ideal para</h3>
+            <ul>
+              <li>Niños, jóvenes y adultos.</li><li>Personas con dolor dental o sensibilidad.</li><li>Personas que desean mejorar su sonrisa.</li><li>Pacientes que buscan prevención y control.</li><li>Personas que necesitan tratamientos dentales completos.</li><li>Familias que desean atención dental de confianza.</li>
+            </ul>
+          </article>
+          <article class="mini-card purple reveal">
+            <h3>Entregables / Beneficios</h3>
+            <ul>
+              <li>Diagnóstico dental inicial.</li><li>Recomendaciones personalizadas.</li><li>Plan de tratamiento según necesidad.</li><li>Atención profesional y cercana.</li><li>Seguimiento del avance del tratamiento.</li><li>Orientación para el cuidado en casa.</li><li>Mejora de la salud bucal y estética dental.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="registro">
+      <div class="container">
+        <div class="form-wrap reveal">
+          <div>
+            <span class="chip">📲 Registro por WhatsApp</span>
+            <h2 class="section-title" style="margin-top:22px">Agenda tu evaluación dental</h2>
+            <p class="section-sub">Déjanos tus datos y te contactaremos para orientarte según tu necesidad.</p>
+          </div>
+
+          <form id="contactForm" novalidate>
+            <input id="nombre" type="text" placeholder="Nombre completo" />
+            <input id="celular" type="tel" placeholder="Celular / WhatsApp" />
+            <input id="edad" type="number" min="1" max="120" placeholder="Edad" />
+            <select id="tipo">
+              <option value="">Tipo de atención requerida</option>
+              <option>Atención preventiva</option>
+              <option>Atención restaurativa</option>
+              <option>Atención estética</option>
+              <option>Atención especializada</option>
+              <option>No estoy seguro, deseo orientación</option>
+            </select>
+            <textarea id="mensaje" placeholder="Mensaje o consulta"></textarea>
+            <p class="error" id="errorMsg">Por favor completa nombre, celular, edad y tipo de atención.</p>
+            <p class="success" id="successMsg">Abriendo WhatsApp...</p>
+            <button class="btn btn-primary" type="submit">Enviar solicitud</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="final reveal">
+          <h2>Tu sonrisa merece una atención completa.</h2>
+          <p>En nuestro consultorio dental te acompañamos con prevención, tratamiento y estética para que vuelvas a sonreír con seguridad.</p>
+          <a class="btn btn-primary" target="_blank" href="https://wa.me/51955132594?text=Hola%2C%20deseo%20recibir%20informaci%C3%B3n%20sobre%20la%20atenci%C3%B3n%20dental%20en%20el%20consultorio%20OJO%20AL%20DIENTE.">Escribir por WhatsApp</a>
+          <div class="contact">Odontólogo Hernan Grados García · WhatsApp: 955 132 594</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Consultorio Dental OJO AL DIENTE</strong><br>
+    Atención dental integral, cercana y profesional.<br>
+    Odontólogo Hernan Grados García · WhatsApp: 955 132 594
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){ entry.target.classList.add('visible'); }
+      });
+    },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+
+      const nombre = document.getElementById('nombre').value.trim();
+      const celular = document.getElementById('celular').value.trim();
+      const edad = document.getElementById('edad').value.trim();
+      const tipo = document.getElementById('tipo').value.trim();
+      const mensaje = document.getElementById('mensaje').value.trim();
+      const error = document.getElementById('errorMsg');
+      const success = document.getElementById('successMsg');
+
+      error.style.display = 'none';
+      success.style.display = 'none';
+
+      if(!nombre || !celular || !edad || !tipo){
+        error.style.display = 'block';
+        return;
+      }
+
+      const texto = `Hola, soy ${nombre}.
+Deseo información sobre ${tipo}.
+Mi celular es ${celular}.
+Edad: ${edad}.
+Consulta: ${mensaje || 'Deseo orientación.'}`;
+
+      success.style.display = 'block';
+      window.open('https://wa.me/51955132594?text=' + encodeURIComponent(texto), '_blank');
+    });
+  </script>
+</body>
+</html>
